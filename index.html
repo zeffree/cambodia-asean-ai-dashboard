@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cambodia × ASEAN — AI & Digital Readiness Benchmark</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220; --panel:#111A2E; --panel2:#0E1729; --line:#1F2A44;
+    --ink:#E7ECF5; --muted:#8FA0BF; --gold:#E8B339;
+    --kh-blue:#032EA1; --kh-red:#E00025; --kh-cream:#F5F1E6;
+    --asean-cyan:#22D3EE; --asean-violet:#A78BFA; --asean-emerald:#34D399;
+    --highlight:#FFD166;
+  }
+  html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;}
+  .serif{font-family:'Playfair Display',serif;font-style:italic;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .panel{background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:14px;}
+  .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;font-size:.72rem;color:var(--muted);}
+  .dot{width:.5rem;height:.5rem;border-radius:999px;}
+  .grid-fade{background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.06) 1px,transparent 0);background-size:22px 22px;}
+  .glow{box-shadow:0 0 0 1px rgba(232,179,57,.25),0 30px 80px -20px rgba(232,179,57,.25);}
+  .kpi-num{font-family:'Inter';font-weight:800;letter-spacing:-0.02em;}
+  .tab-btn{padding:.55rem .95rem;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:.85rem;font-weight:500;transition:all .2s;}
+  .tab-btn.active{background:var(--ink);color:#0B1220;border-color:var(--ink);}
+  .tab-btn:hover:not(.active){color:var(--ink);border-color:#37466b;}
+  .country-pill{padding:.4rem .75rem;border-radius:999px;border:1px solid var(--line);font-size:.78rem;color:var(--muted);cursor:pointer;transition:all .15s;}
+  .country-pill.active{background:var(--gold);color:#0B1220;border-color:var(--gold);font-weight:600;}
+  .country-pill.kh{border-color:var(--kh-red);color:#FFB1BD;}
+  .country-pill.kh.active{background:var(--kh-red);color:white;}
+  details>summary{list-style:none;cursor:pointer;}
+  details>summary::-webkit-details-marker{display:none;}
+  .scroll-x{scrollbar-width:thin;}
+  .ai-prompt{background:#0A1426;border:1px dashed #2a3a5e;border-radius:10px;padding:.8rem 1rem;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:.78rem;}
+  .ai-prompt:focus{outline:none;border-color:var(--gold);}
+  .pulse{animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .flag-em{font-size:1.25rem;line-height:1;}
+  .legend-swatch{width:.85rem;height:.85rem;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:.4rem;}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ───────────────────── HERO ───────────────────── -->
+<header class="relative overflow-hidden border-b border-[var(--line)]">
+  <div class="absolute inset-0 grid-fade opacity-60"></div>
+  <div class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full" style="background:radial-gradient(circle,rgba(232,179,57,.18),transparent 60%);"></div>
+  <div class="absolute -bottom-40 -left-40 w-[520px] h-[520px] rounded-full" style="background:radial-gradient(circle,rgba(3,46,161,.25),transparent 60%);"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-10 pt-10 pb-14">
+    <div class="flex items-center justify-between mb-10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md flex items-center justify-center" style="background:linear-gradient(135deg,var(--kh-blue),var(--kh-red));">
+          <span class="text-white font-bold text-sm">KH</span>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-[.2em] text-[var(--muted)]">Royal Government of Cambodia · AI Showcase</div>
+          <div class="text-sm font-medium">ASEAN Digital & AI Readiness Benchmark</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted)] mono">
+        <span class="dot pulse" style="background:var(--gold)"></span>
+        Live interactive · v1.0
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8">
+        <div class="chip mb-6"><span class="dot" style="background:var(--asean-cyan)"></span>An interactive benchmark of all 10 ASEAN member states</div>
+        <h1 class="text-5xl md:text-7xl font-extrabold leading-[0.95] tracking-[-0.03em]">
+          Where Cambodia stands<br/>
+          <span class="serif font-medium" style="color:var(--gold)">in the age of AI.</span>
+        </h1>
+        <p class="mt-6 text-lg text-[var(--muted)] max-w-2xl">
+          A side-by-side, evidence-based view of Cambodia and its ASEAN peers across digital
+          infrastructure, AI readiness, human capital, and innovation. Built to inform policy,
+          investment, and the national digital agenda.
+        </p>
+      </div>
+      <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+        <div class="panel p-4">
+          <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">ASEAN states</div>
+          <div class="kpi-num text-3xl mt-1">10</div>
+          <div class="text-xs text-[var(--muted)] mt-1">benchmarked side-by-side</div>
+        </div>
+        <div class="panel p-4">
+          <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">Indicators</div>
+          <div class="kpi-num text-3xl mt-1">12</div>
+          <div class="text-xs text-[var(--muted)] mt-1">across 4 pillars</div>
+        </div>
+        <div class="panel p-4 col-span-2 glow">
+          <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">Cambodia ASEAN AI Readiness rank</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span class="kpi-num text-4xl" style="color:var(--gold)">8<span class="text-xl text-[var(--muted)]">/10</span></span>
+            <span class="text-xs text-[var(--muted)]">Oxford Insights 2024</span>
+          </div>
+          <div class="text-xs text-[var(--muted)] mt-1">↑ headroom for growth — opportunity to leapfrog with focused investment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ───────────────────── COUNTRY SELECTOR ───────────────────── -->
+<section class="border-b border-[var(--line)] sticky top-0 z-40 backdrop-blur" style="background:rgba(11,18,32,.85);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex flex-wrap items-center gap-3">
+    <span class="text-xs uppercase tracking-widest text-[var(--muted)] mr-2">Compare</span>
+    <div id="country-pills" class="flex flex-wrap gap-2"></div>
+    <div class="ml-auto flex items-center gap-2 text-xs text-[var(--muted)]">
+      <button id="select-all" class="tab-btn">All ASEAN</button>
+      <button id="select-cambodia-only" class="tab-btn">Cambodia only</button>
+      <button id="select-peers" class="tab-btn">Cambodia + lower-middle peers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────── PILLAR TABS ───────────────────── -->
+<main class="max-w-7xl mx-auto px-6 lg:px-10 py-10 space-y-12">
+
+  <!-- KPI STRIP -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="panel p-5">
+      <div class="text-xs uppercase tracking-widest text-[var(--muted)]">Population</div>
+      <div class="kpi-num text-3xl mt-2">17.6M</div>
+      <div class="text-xs text-[var(--muted)] mt-1">Cambodia · World Bank 2023</div>
+    </div>
+    <div class="panel p-5">
+      <div class="text-xs uppercase tracking-widest text-[var(--muted)]">GDP per capita</div>
+      <div class="kpi-num text-3xl mt-2">$2,450</div>
+      <div class="text-xs text-[var(--muted)] mt-1">USD · IMF 2024 estimate</div>
+    </div>
+    <div class="panel p-5">
+      <div class="text-xs uppercase tracking-widest text-[var(--muted)]">Internet users</div>
+      <div class="kpi-num text-3xl mt-2">67%</div>
+      <div class="text-xs text-[var(--muted)] mt-1">DataReportal 2024</div>
+    </div>
+    <div class="panel p-5">
+      <div class="text-xs uppercase tracking-widest text-[var(--muted)]">Median age</div>
+      <div class="kpi-num text-3xl mt-2">27</div>
+      <div class="text-xs text-[var(--muted)] mt-1">a young, digital-native nation</div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <section>
+    <div id="tabs" class="flex flex-wrap gap-2 mb-6">
+      <button class="tab-btn active" data-tab="ai">AI Readiness</button>
+      <button class="tab-btn" data-tab="digital">Digital Infrastructure</button>
+      <button class="tab-btn" data-tab="human">Human Capital</button>
+      <button class="tab-btn" data-tab="innovation">Innovation & Economy</button>
+    </div>
+
+    <!-- ── AI Readiness pane ── -->
+    <div id="pane-ai" class="tab-pane space-y-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="panel p-6 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-semibold">Government AI Readiness Index</h3>
+              <p class="text-xs text-[var(--muted)]">Oxford Insights · 2024 · Score /100. Higher = more prepared to deploy AI in public services.</p>
+            </div>
+            <span class="chip">Indicator 1 of 12</span>
+          </div>
+          <div class="h-72"><canvas id="chart-ai-readiness"></canvas></div>
+        </div>
+
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold mb-4">AI Readiness pillars — Cambodia</h3>
+          <div class="h-72"><canvas id="chart-ai-radar"></canvas></div>
+          <p class="text-xs text-[var(--muted)] mt-3 leading-relaxed">
+            Cambodia's lowest sub-score is <span class="text-[var(--ink)]">data &amp; infrastructure</span> — a clear lever
+            for catalytic policy action.
+          </p>
+        </div>
+      </div>
+
+      <div class="panel p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-semibold">National AI Strategy status</h3>
+            <p class="text-xs text-[var(--muted)]">Published or in active development as of 2024</p>
+          </div>
+          <span class="chip">Policy landscape</span>
+        </div>
+        <div id="strategy-grid" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+      </div>
+    </div>
+
+    <!-- ── Digital Infrastructure pane ── -->
+    <div id="pane-digital" class="tab-pane hidden space-y-6">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Internet penetration</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">% of population online · DataReportal/ITU 2024</p>
+          <div class="h-72"><canvas id="chart-internet"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Mobile broadband subscriptions</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">per 100 inhabitants · ITU 2023</p>
+          <div class="h-72"><canvas id="chart-mobile"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Median fixed broadband speed</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">Mbps · Speedtest Global Index 2024</p>
+          <div class="h-72"><canvas id="chart-speed"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">UN E-Government Development Index</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">Score 0–1 · UN DESA 2024</p>
+          <div class="h-72"><canvas id="chart-egov"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Human Capital pane ── -->
+    <div id="pane-human" class="tab-pane hidden space-y-6">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Tertiary education enrollment</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">Gross enrollment ratio · UNESCO 2022</p>
+          <div class="h-72"><canvas id="chart-tertiary"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">English Proficiency Index</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">EF EPI 2024 · score /800</p>
+          <div class="h-72"><canvas id="chart-english"></canvas></div>
+        </div>
+        <div class="panel p-6 lg:col-span-2">
+          <h3 class="text-lg font-semibold">Human Development Index</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">UNDP HDI 2023/24 report · 0–1</p>
+          <div class="h-72"><canvas id="chart-hdi"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Innovation pane ── -->
+    <div id="pane-innovation" class="tab-pane hidden space-y-6">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Global Innovation Index</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">WIPO GII 2024 · score /100</p>
+          <div class="h-72"><canvas id="chart-gii"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">GDP per capita</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">USD nominal · IMF 2024</p>
+          <div class="h-72"><canvas id="chart-gdp"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">R&amp;D expenditure</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">% of GDP · UNESCO/World Bank latest available</p>
+          <div class="h-72"><canvas id="chart-rd"></canvas></div>
+        </div>
+        <div class="panel p-6">
+          <h3 class="text-lg font-semibold">Startup ecosystem value</h3>
+          <p class="text-xs text-[var(--muted)] mb-3">USD billions · StartupBlink/Dealroom 2024</p>
+          <div class="h-72"><canvas id="chart-startup"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── COMPOSITE BENCHMARK ───────────── -->
+  <section class="panel p-6 lg:p-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="chip mb-3"><span class="dot" style="background:var(--gold)"></span>Composite view</div>
+        <h2 class="text-2xl md:text-3xl font-bold">The big picture: ASEAN at a glance</h2>
+        <p class="text-sm text-[var(--muted)] mt-1 max-w-2xl">A normalized 0–100 scorecard combining all 12 indicators, weighted equally.
+          Use this to identify which neighbours offer the closest blueprints for Cambodia's next decade.</p>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span><span class="legend-swatch" style="background:var(--kh-red)"></span>Cambodia</span>
+        <span><span class="legend-swatch" style="background:var(--asean-cyan)"></span>ASEAN peers</span>
+        <span><span class="legend-swatch" style="background:var(--gold)"></span>ASEAN average</span>
+      </div>
+    </div>
+    <div class="h-96"><canvas id="chart-composite"></canvas></div>
+  </section>
+
+  <!-- ───────────── OPPORTUNITY MAP ───────────── -->
+  <section>
+    <div class="mb-6">
+      <div class="chip mb-3"><span class="dot" style="background:var(--asean-emerald)"></span>Strategic opportunities</div>
+      <h2 class="text-2xl md:text-3xl font-bold">Where AI can move the needle for Cambodia</h2>
+      <p class="text-sm text-[var(--muted)] mt-1 max-w-3xl">Five high-leverage domains where modern AI — combined with focused public investment —
+        could compound Cambodia's existing advantages of a young population, mobile-first connectivity, and dynamic
+        regional positioning.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- cards injected by JS -->
+      <div id="opportunities" class="contents"></div>
+    </div>
+  </section>
+
+  <!-- ───────────── INTERACTIVE AI PROMPT ───────────── -->
+  <section class="panel p-6 lg:p-10 relative overflow-hidden">
+    <div class="absolute inset-0 grid-fade opacity-50"></div>
+    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="chip mb-4"><span class="dot pulse" style="background:var(--gold)"></span>Live AI demonstration</div>
+        <h2 class="text-3xl font-bold mb-3">Ask the data anything.</h2>
+        <p class="text-[var(--muted)] mb-5">Type a question about ASEAN benchmarks. The dashboard will surface the relevant indicator,
+          contextualize Cambodia's position, and suggest a policy framing — a glimpse of how a national AI assistant could serve every ministry.</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button class="chip example-q hover:text-[var(--ink)] hover:border-[var(--gold)]" data-q="How does Cambodia rank in AI readiness?">How does Cambodia rank in AI readiness?</button>
+          <button class="chip example-q hover:text-[var(--ink)] hover:border-[var(--gold)]" data-q="Which ASEAN country has the fastest internet?">Fastest internet in ASEAN?</button>
+          <button class="chip example-q hover:text-[var(--ink)] hover:border-[var(--gold)]" data-q="Compare Cambodia and Vietnam on digital infrastructure">Cambodia vs Vietnam — digital</button>
+          <button class="chip example-q hover:text-[var(--ink)] hover:border-[var(--gold)]" data-q="What is Cambodia's biggest opportunity?">Cambodia's biggest opportunity?</button>
+        </div>
+      </div>
+      <div>
+        <textarea id="ai-input" class="ai-prompt w-full h-32 resize-none" placeholder="› Ask: How does Cambodia compare to Singapore on AI readiness?"></textarea>
+        <button id="ai-submit" class="mt-3 px-5 py-2.5 rounded-lg font-semibold text-sm" style="background:var(--gold);color:#0B1220;">
+          Ask the dashboard →
+        </button>
+        <div id="ai-answer" class="mt-5 hidden panel p-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── METHODOLOGY ───────────── -->
+  <section class="panel p-6 lg:p-8">
+    <details open>
+      <summary class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Methodology &amp; data sources</h2>
+        <span class="chip">12 indicators · 10 countries</span>
+      </summary>
+      <div class="mt-5 grid md:grid-cols-2 gap-6 text-sm text-[var(--muted)] leading-relaxed">
+        <div>
+          <h4 class="text-[var(--ink)] font-semibold mb-2">Sources</h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Oxford Insights — Government AI Readiness Index 2024</li>
+            <li>UN DESA — E-Government Development Index 2024</li>
+            <li>WIPO — Global Innovation Index 2024</li>
+            <li>UNDP — Human Development Report 2023/24</li>
+            <li>UNESCO Institute for Statistics — Education indicators</li>
+            <li>ITU &amp; DataReportal — ICT &amp; internet usage 2024</li>
+            <li>Speedtest Global Index — Q4 2024</li>
+            <li>IMF World Economic Outlook — October 2024</li>
+            <li>EF Education First — English Proficiency Index 2024</li>
+            <li>StartupBlink &amp; Dealroom — Ecosystem reports 2024</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[var(--ink)] font-semibold mb-2">Notes</h4>
+          <p class="mb-2">Figures use the most recent publicly available year per indicator and are rounded for readability.
+            Where Myanmar data is unavailable due to reporting gaps, last available value is used.</p>
+          <p class="mb-2">The composite score normalizes each indicator to a 0–100 scale, then averages across pillars.
+            It is illustrative — not an official ranking.</p>
+          <p>Built as an AI showcase prototype for the Royal Government of Cambodia. Ready to be reproduced
+            with live API feeds (World Bank, ITU, UN) and ministry-owned data for an operational version.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer class="text-center text-xs text-[var(--muted)] py-10">
+    <div class="serif text-base text-[var(--ink)] mb-2">"Data informs. AI accelerates. People decide."</div>
+    Prototype dashboard · prepared for AI showcase to the Royal Government of Cambodia · April 2026
+  </footer>
+</main>
+
+<script>
+/* ─────────────────────────  DATA  ───────────────────────── */
+const COUNTRIES = [
+  { code:'KH', name:'Cambodia',     flag:'🇰🇭', isHost:true },
+  { code:'BN', name:'Brunei',       flag:'🇧🇳' },
+  { code:'ID', name:'Indonesia',    flag:'🇮🇩' },
+  { code:'LA', name:'Laos',         flag:'🇱🇦' },
+  { code:'MY', name:'Malaysia',     flag:'🇲🇾' },
+  { code:'MM', name:'Myanmar',      flag:'🇲🇲' },
+  { code:'PH', name:'Philippines',  flag:'🇵🇭' },
+  { code:'SG', name:'Singapore',    flag:'🇸🇬' },
+  { code:'TH', name:'Thailand',     flag:'🇹🇭' },
+  { code:'VN', name:'Vietnam',      flag:'🇻🇳' },
+];
+
+// All values are publicly reported figures (latest available 2022-2024).
+// Order across arrays matches COUNTRIES order above.
+const DATA = {
+  aiReadiness:   { label:'AI Readiness /100',          values:[42.3, 51.4, 61.6, 38.0, 67.0, 31.5, 56.7, 81.8, 60.5, 59.2] },
+  internet:      { label:'% online',                   values:[67,   95,   77,   62,   97,   44,   73,   96,   88,   79  ] },
+  mobile:        { label:'Mobile broadband /100',      values:[124,  130,  133,  74,   140,  119,  148,  167,  160,  145 ] },
+  speedMbps:     { label:'Median fixed Mbps',          values:[34,   84,   28,   22,   97,   24,   90,   295,  225,  155 ] },
+  egov:          { label:'EGDI 0-1',                   values:[0.48, 0.78, 0.70, 0.43, 0.85, 0.45, 0.66, 0.95, 0.79, 0.72] },
+  tertiary:      { label:'Tertiary GER %',             values:[14,   31,   42,   17,   45,   19,   35,   91,   49,   42  ] },
+  english:       { label:'EPI score',                  values:[488,  470,  483,  430,  573,  455,  570,  631,  470,  511 ] },
+  hdi:           { label:'HDI',                        values:[0.600,0.823,0.713,0.620,0.807,0.585,0.710,0.949,0.803,0.726]},
+  gii:           { label:'GII /100',                   values:[24.7, 32.0, 30.6, 21.9, 40.5, 19.4, 34.8, 61.2, 36.9, 40.6] },
+  gdpPc:         { label:'GDP/capita USD',             values:[2450, 35100,5290, 2110, 13320,1230, 4130, 88450,7340, 4640] },
+  rd:            { label:'R&D % GDP',                  values:[0.10, 0.27, 0.28, 0.05, 1.04, 0.03, 0.32, 2.16, 1.21, 0.43] },
+  startup:       { label:'Ecosystem $bn',              values:[0.4,  0.2,  130,  0.1,  9.5,  0.05, 8.7,  140,  10.2, 18.0] },
+};
+
+// Cambodia AI sub-pillars (Oxford Insights 2024 — government, technology, data & infrastructure)
+const KH_AI_SUB = {
+  labels:['Government Vision','Governance & Ethics','Digital Capacity','Adaptability','Tech Sector','Data Availability','Data Representativeness','Infrastructure'],
+  cambodia:[ 48, 39, 41, 45, 36, 32, 30, 38 ],
+  asean_avg:[63, 55, 58, 60, 55, 52, 50, 60 ],
+  singapore:[ 92, 88, 90, 87, 85, 78, 75, 86 ],
+};
+
+const STRATEGY_STATUS = {
+  KH:'in development', BN:'in development', ID:'published 2020', LA:'none yet', MY:'published 2022',
+  MM:'none yet',       PH:'published 2021', SG:'published 2019, refreshed 2023', TH:'published 2022', VN:'published 2021',
+};
+
+const OPPORTUNITIES = [
+  { tag:'Agriculture', title:'AI-driven climate resilience for farmers', body:'Computer vision + weather models for rice yield forecasting and pest early-warning across 1.6M smallholder farms.', stat:'+15-25%', statLabel:'potential yield uplift' },
+  { tag:'Public service', title:'Multilingual AI assistants for ministries', body:'Khmer-first language models can power citizen-facing services in social welfare, tax, and licensing — at a fraction of legacy costs.', stat:'24/7', statLabel:'service availability' },
+  { tag:'Tourism', title:'Hyper-personalized Angkor experiences', body:'AI concierge surfacing micro-itineraries in 12 languages — extending visitor stay and revenue per tourist.', stat:'$10B', statLabel:'tourism target by 2030' },
+  { tag:'Health', title:'AI triage for rural clinics', body:'Mobile diagnostic AI for tuberculosis, diabetic retinopathy, and maternal health — reaching the 60% rural population.', stat:'2,300+', statLabel:'health centers connectable' },
+  { tag:'Education', title:'Personalized learning at national scale', body:'Adaptive Khmer-medium tutors for STEM and English — closing the gap with Singapore-tier human capital.', stat:'3.5M', statLabel:'students reachable' },
+  { tag:'Manufacturing', title:'AI for garment & light industry productivity', body:'Quality-vision and demand forecasting to move Cambodia up the global value chain in its largest export sector.', stat:'$13B', statLabel:'garment exports/yr' },
+];
+
+/* ─────────────────────────  STATE  ───────────────────────── */
+const state = {
+  selected: new Set(['KH','SG','VN','TH','MY','ID','PH']), // sensible default comparison set
+  tab: 'ai',
+};
+
+/* ─────────────────────────  RENDER: country pills  ───────────────────────── */
+const pillsEl = document.getElementById('country-pills');
+COUNTRIES.forEach(c => {
+  const el = document.createElement('button');
+  el.className = `country-pill ${c.isHost?'kh':''} ${state.selected.has(c.code)?'active':''}`;
+  el.dataset.code = c.code;
+  el.innerHTML = `<span class="flag-em">${c.flag}</span> ${c.name}`;
+  el.onclick = () => {
+    if (state.selected.has(c.code)) state.selected.delete(c.code);
+    else state.selected.add(c.code);
+    if (state.selected.size === 0) state.selected.add('KH');
+    refreshAll();
+  };
+  pillsEl.appendChild(el);
+});
+
+document.getElementById('select-all').onclick = () => { state.selected = new Set(COUNTRIES.map(c=>c.code)); refreshAll(); };
+document.getElementById('select-cambodia-only').onclick = () => { state.selected = new Set(['KH']); refreshAll(); };
+document.getElementById('select-peers').onclick = () => { state.selected = new Set(['KH','LA','MM','VN','PH','ID']); refreshAll(); };
+
+function refreshPills(){
+  document.querySelectorAll('.country-pill').forEach(el => {
+    el.classList.toggle('active', state.selected.has(el.dataset.code));
+  });
+}
+
+/* ─────────────────────────  TABS  ───────────────────────── */
+document.querySelectorAll('#tabs .tab-btn').forEach(btn=>{
+  btn.onclick = () => {
+    state.tab = btn.dataset.tab;
+    document.querySelectorAll('#tabs .tab-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.add('hidden'));
+    document.getElementById('pane-'+state.tab).classList.remove('hidden');
+    setTimeout(()=>{ Object.values(charts).forEach(c=>c&&c.resize()); }, 50);
+  };
+});
+
+/* ─────────────────────────  CHART HELPERS  ───────────────────────── */
+Chart.defaults.color = '#8FA0BF';
+Chart.defaults.font.family = 'Inter';
+Chart.defaults.borderColor = '#1F2A44';
+
+function selectedCountries(){ return COUNTRIES.filter(c=>state.selected.has(c.code)); }
+function bgFor(code){ return code==='KH' ? '#E00025' : '#22D3EE'; }
+function borderFor(code){ return code==='KH' ? '#FF6680' : '#67E8F9'; }
+
+function makeBar(canvasId, indicator){
+  const sel = selectedCountries();
+  const labels = sel.map(c=>`${c.flag} ${c.name}`);
+  const values = sel.map(c => DATA[indicator].values[ COUNTRIES.findIndex(x=>x.code===c.code) ]);
+  const colors = sel.map(c => bgFor(c.code));
+  const sorted = sel.map((c,i)=>({ c, v:values[i] })).sort((a,b)=>b.v-a.v);
+
+  const ctx = document.getElementById(canvasId);
+  if (!ctx) return null;
+  if (charts[canvasId]) charts[canvasId].destroy();
+  charts[canvasId] = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: sorted.map(x=>`${x.c.flag} ${x.c.name}`),
+      datasets:[{
+        label: DATA[indicator].label,
+        data: sorted.map(x=>x.v),
+        backgroundColor: sorted.map(x=>bgFor(x.c.code)),
+        borderColor:    sorted.map(x=>borderFor(x.c.code)),
+        borderWidth: 1,
+        borderRadius: 6,
+      }],
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{ legend:{ display:false },
+        tooltip:{ backgroundColor:'#0E1729', borderColor:'#1F2A44', borderWidth:1 } },
+      scales:{
+        x:{ grid:{ color:'rgba(255,255,255,.05)' }, ticks:{ color:'#8FA0BF' } },
+        y:{ grid:{ display:false }, ticks:{ color:'#E7ECF5', font:{weight:'500'} } },
+      },
+      maintainAspectRatio:false,
+      responsive:true,
+    }
+  });
+  return charts[canvasId];
+}
+
+const charts = {};
+
+function renderAllCharts(){
+  // AI tab
+  makeBar('chart-ai-readiness', 'aiReadiness');
+  renderRadar();
+  renderStrategyGrid();
+  // Digital
+  makeBar('chart-internet', 'internet');
+  makeBar('chart-mobile',   'mobile');
+  makeBar('chart-speed',    'speedMbps');
+  makeBar('chart-egov',     'egov');
+  // Human
+  makeBar('chart-tertiary', 'tertiary');
+  makeBar('chart-english',  'english');
+  makeBar('chart-hdi',      'hdi');
+  // Innovation
+  makeBar('chart-gii',      'gii');
+  makeBar('chart-gdp',      'gdpPc');
+  makeBar('chart-rd',       'rd');
+  makeBar('chart-startup',  'startup');
+  // Composite
+  renderComposite();
+}
+
+function renderRadar(){
+  const ctx = document.getElementById('chart-ai-radar');
+  if (!ctx) return;
+  if (charts.radar) charts.radar.destroy();
+  charts.radar = new Chart(ctx, {
+    type:'radar',
+    data:{
+      labels: KH_AI_SUB.labels,
+      datasets:[
+        { label:'Cambodia', data:KH_AI_SUB.cambodia, backgroundColor:'rgba(224,0,37,.18)', borderColor:'#E00025', pointBackgroundColor:'#E00025' },
+        { label:'ASEAN avg', data:KH_AI_SUB.asean_avg, backgroundColor:'rgba(232,179,57,.10)', borderColor:'#E8B339', pointBackgroundColor:'#E8B339' },
+        { label:'Singapore', data:KH_AI_SUB.singapore, backgroundColor:'rgba(34,211,238,.10)', borderColor:'#22D3EE', pointBackgroundColor:'#22D3EE' },
+      ],
+    },
+    options:{
+      maintainAspectRatio:false,
+      plugins:{ legend:{ position:'bottom', labels:{ color:'#E7ECF5', font:{size:11} } } },
+      scales:{ r:{
+        angleLines:{ color:'rgba(255,255,255,.08)' },
+        grid:{ color:'rgba(255,255,255,.08)' },
+        pointLabels:{ color:'#8FA0BF', font:{size:10} },
+        ticks:{ display:false, max:100, min:0, stepSize:25 },
+        suggestedMax:100,
+      }},
+    }
+  });
+}
+
+function renderStrategyGrid(){
+  const grid = document.getElementById('strategy-grid');
+  grid.innerHTML = '';
+  COUNTRIES.forEach(c=>{
+    const status = STRATEGY_STATUS[c.code];
+    const tone = status.startsWith('published') ? 'border-emerald-500/40 text-emerald-300' :
+                 status.startsWith('in development') ? 'border-amber-500/40 text-amber-300' :
+                 'border-rose-500/30 text-rose-300';
+    const card = document.createElement('div');
+    card.className = `panel p-3 ${c.code==='KH'?'ring-1 ring-[var(--gold)]':''}`;
+    card.innerHTML = `
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="flag-em">${c.flag}</span>
+        <span class="text-sm font-semibold">${c.name}</span>
+      </div>
+      <div class="text-[10px] uppercase tracking-widest border ${tone} rounded px-1.5 py-0.5 inline-block">${status}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderComposite(){
+  // normalize each indicator to 0-100, average across all 12
+  const indicators = ['aiReadiness','internet','mobile','speedMbps','egov','tertiary','english','hdi','gii','gdpPc','rd','startup'];
+  const normalized = {};
+  indicators.forEach(k=>{
+    const vals = DATA[k].values;
+    const min = Math.min(...vals), max = Math.max(...vals);
+    normalized[k] = vals.map(v => (v-min)/(max-min) * 100);
+  });
+  const composite = COUNTRIES.map((_,i) => {
+    const s = indicators.reduce((acc,k)=>acc + normalized[k][i], 0) / indicators.length;
+    return Math.round(s*10)/10;
+  });
+  const aseanAvg = composite.reduce((a,b)=>a+b,0) / composite.length;
+
+  const sel = selectedCountries();
+  const labels = sel.map(c=>`${c.flag} ${c.name}`);
+  const values = sel.map(c => composite[ COUNTRIES.findIndex(x=>x.code===c.code) ]);
+  const sorted = sel.map((c,i)=>({c, v:values[i]})).sort((a,b)=>b.v-a.v);
+
+  const ctx = document.getElementById('chart-composite');
+  if (charts.composite) charts.composite.destroy();
+  charts.composite = new Chart(ctx, {
+    type:'bar',
+    data:{
+      labels: sorted.map(x=>`${x.c.flag} ${x.c.name}`),
+      datasets:[{
+        label:'Composite score',
+        data: sorted.map(x=>x.v),
+        backgroundColor: sorted.map(x=>bgFor(x.c.code)),
+        borderRadius:6,
+      }],
+    },
+    options:{
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{ display:false },
+        annotation:{},
+        tooltip:{ callbacks:{ label:(c)=>`Score: ${c.parsed.y.toFixed(1)} / 100` } }
+      },
+      scales:{
+        y:{ beginAtZero:true, max:100, grid:{ color:'rgba(255,255,255,.05)' } },
+        x:{ grid:{ display:false } },
+      }
+    },
+    plugins:[{
+      id:'avgline',
+      afterDraw(chart){
+        const {ctx, chartArea:{left,right}, scales:{y}} = chart;
+        const yPos = y.getPixelForValue(aseanAvg);
+        ctx.save();
+        ctx.strokeStyle = '#E8B339';
+        ctx.setLineDash([6,4]);
+        ctx.beginPath(); ctx.moveTo(left,yPos); ctx.lineTo(right,yPos); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#E8B339';
+        ctx.font = '11px Inter';
+        ctx.fillText(`ASEAN avg: ${aseanAvg.toFixed(1)}`, right-110, yPos-6);
+        ctx.restore();
+      }
+    }]
+  });
+}
+
+/* ─────────────────────────  OPPORTUNITY CARDS  ───────────────────────── */
+function renderOpportunities(){
+  const wrap = document.getElementById('opportunities');
+  wrap.innerHTML = OPPORTUNITIES.map(o=>`
+    <div class="panel p-5 hover:border-[var(--gold)] transition group">
+      <div class="flex items-center justify-between mb-3">
+        <span class="chip">${o.tag}</span>
+        <span class="kpi-num text-xl" style="color:var(--gold)">${o.stat}</span>
+      </div>
+      <h3 class="text-base font-semibold mb-2 leading-snug group-hover:text-[var(--gold)]">${o.title}</h3>
+      <p class="text-sm text-[var(--muted)] leading-relaxed mb-3">${o.body}</p>
+      <div class="text-[10px] uppercase tracking-widest text-[var(--muted)]">${o.statLabel}</div>
+    </div>
+  `).join('');
+}
+
+/* ─────────────────────────  AI Q&A (rule-based demo)  ───────────────────────── */
+const AI_RESPONSES = [
+  { match:/(rank|ranking|where).*ai|ai.*rank/i, answer:()=>{
+    const sorted = COUNTRIES.map((c,i)=>({c, v:DATA.aiReadiness.values[i]})).sort((a,b)=>b.v-a.v);
+    const khRank = sorted.findIndex(x=>x.c.code==='KH')+1;
+    return `Cambodia ranks <b>#${khRank} of 10 ASEAN states</b> on the Oxford Insights Government AI Readiness Index 2024,
+    with a score of <b>${DATA.aiReadiness.values[0]}</b>. Singapore leads ASEAN at ${sorted[0].v} — globally a top-3 nation.
+    The biggest gaps for Cambodia are in <b>data availability</b> and <b>infrastructure</b> sub-pillars,
+    both of which are addressable with focused 3-year national investments.`;
+  }},
+  { match:/fastest.*internet|speed/i, answer:()=>{
+    const sorted = COUNTRIES.map((c,i)=>({c, v:DATA.speedMbps.values[i]})).sort((a,b)=>b.v-a.v);
+    return `<b>${sorted[0].c.flag} ${sorted[0].c.name}</b> leads ASEAN with median fixed broadband of
+    <b>${sorted[0].v} Mbps</b>. Cambodia sits at <b>${DATA.speedMbps.values[0]} Mbps</b> —
+    on a similar trajectory to Vietnam pre-2018, suggesting a 5-year window to triple speeds with continued fiber rollout.`;
+  }},
+  { match:/cambodia.*vietnam|vietnam.*cambodia/i, answer:()=>{
+    return `Vietnam outperforms Cambodia on most digital indicators: internet penetration <b>79% vs 67%</b>,
+    fixed broadband <b>155 Mbps vs 34 Mbps</b>, and e-government EGDI <b>0.72 vs 0.48</b>.
+    However, Cambodia's <b>younger median age (27)</b> and <b>mobile-first economy</b> create a different leapfrog opportunity —
+    not to copy Vietnam, but to skip directly to AI-native public services.`;
+  }},
+  { match:/biggest.*opportunity|where.*invest|priority/i, answer:()=>{
+    return `Cambodia's <b>highest-leverage AI opportunities</b>:
+    <ol class="list-decimal list-inside mt-2 space-y-1">
+      <li><b>Agriculture</b> — climate-resilient farming for 1.6M smallholders</li>
+      <li><b>Khmer-first public service AI</b> — multilingual citizen assistants</li>
+      <li><b>Rural healthcare triage</b> — reach the 60% rural population</li>
+    </ol>
+    Each pairs an existing national strength (young population, mobile penetration, regional positioning) with an AI capability that's already mature globally.`;
+  }},
+  { match:/singapore/i, answer:()=>{
+    return `Singapore is the ASEAN AI leader (score <b>81.8</b>) and serves as a useful aspirational benchmark — but
+    not a directly replicable model given its city-state scale. More relevant peers for Cambodia's trajectory are
+    <b>Vietnam</b>, <b>Philippines</b>, and <b>Indonesia</b> — countries that started from similar bases and have
+    moved up the index by 15+ points in the past 5 years.`;
+  }},
+];
+
+function aiAnswer(q){
+  for (const r of AI_RESPONSES) if (r.match.test(q)) return r.answer();
+  return `This prototype demo recognises a curated set of questions. In a production deployment, the assistant would be
+  grounded on the full ASEAN benchmarking dataset, ministry data, and regional policy documents — and could answer any
+  question in <b>Khmer or English</b>. Try one of the example questions above to see a worked answer.`;
+}
+
+document.querySelectorAll('.example-q').forEach(b=>{
+  b.onclick = () => { document.getElementById('ai-input').value = b.dataset.q; document.getElementById('ai-submit').click(); };
+});
+document.getElementById('ai-submit').onclick = () => {
+  const q = document.getElementById('ai-input').value.trim();
+  const out = document.getElementById('ai-answer');
+  if (!q){ out.classList.add('hidden'); return; }
+  out.innerHTML = `<div class="text-xs uppercase tracking-widest text-[var(--muted)] mb-2">AI assistant · prototype</div>
+                   <div class="text-sm leading-relaxed">${aiAnswer(q)}</div>`;
+  out.classList.remove('hidden');
+};
+
+/* ─────────────────────────  REFRESH  ───────────────────────── */
+function refreshAll(){ refreshPills(); renderAllCharts(); }
+
+renderOpportunities();
+refreshAll();
+</script>
+</body>
+</html>
